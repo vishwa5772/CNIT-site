@@ -133,7 +133,7 @@ const row = (label, value, href) => {
   d.append(t, v); $("details").append(d);
 };
 const wa = String(c.whatsapp || "").replace(/\D/g, "");
-row("WhatsApp", wa && "+" + wa, "https://wa.me/" + wa);
+row("WhatsApp", wa && "Chat with us", "https://wa.me/" + wa);
 if (c.location) row("Location", c.location);
 $("enquiry").addEventListener("submit", e => {
   e.preventDefault();

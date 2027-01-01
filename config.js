@@ -1,5 +1,5 @@
-// Enquiries go to this WhatsApp number. Until it is set, the site shows "To be added".
+// Enquiries go to this WhatsApp number. The page links to it without printing it.
 window.CNIT = {
-  whatsapp: "",  // country code then number
+  whatsapp: "917993109525",  // country code then number
   location: ""   // optional
 };
