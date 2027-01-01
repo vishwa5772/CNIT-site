@@ -137,15 +137,6 @@ row("Email", c.email, "mailto:" + c.email);
 if (phones.length) phones.forEach((n, i) => row(i ? "Or call" : "Phone", n, "tel:" + n.replace(/[^+\d]/g, ""))); else row("Phone", "");
 if (c.whatsapp || !any) row("WhatsApp", c.whatsapp, "https://wa.me/" + String(c.whatsapp).replace(/\D/g, ""));
 if (c.location || !any) row("Location", c.location);
-if (c.fullName) document.querySelector("footer b").textContent = `${c.fullName} (CNIT)`;
-if (c.tagline) document.querySelector("footer span").textContent = c.tagline;
-if (c.logo) { const i = new Image(); i.src = c.logo; i.alt = ""; i.onload = () => { document.querySelector(".logo svg").replaceWith(i); }; }
-if (c.program) {
-  const b = $("program"), ul = b.querySelector("ul");
-  b.querySelector("h3").textContent = c.program.name; b.querySelector("p").textContent = c.program.about;
-  c.program.highlights.forEach(([n, t]) => { const li = document.createElement("li"), s = document.createElement("strong"); s.textContent = n; li.append(s, " " + t); ul.append(li); });
-  b.hidden = false;
-}
 $("enquiry").addEventListener("submit", e => {
   e.preventDefault();
   const f = new FormData(e.target), status = $("status");
