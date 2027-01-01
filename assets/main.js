@@ -44,48 +44,81 @@ $("chaos").addEventListener("click", () => { world?.killOne(); toast("Pod killed
   } catch (e) { console.warn("3D scene unavailable:", e); document.documentElement.classList.add("no3d"); }
 })();
 
-// ---- Links: open a training, preselect the enquiry topic
-const openTrack = id => { const d = $(id); if (d?.matches("details")) { filter("", "all"); $("q").value = ""; d.open = true; } };
+// ---- WhatsApp links: every [data-wa] element opens a chat with its text filled in
+const c = window.CNIT || {}, wa = String(c.whatsapp || "").replace(/\D/g, "");
+const chat = text => wa ? `https://wa.me/${wa}?text=${encodeURIComponent(text)}` : "#contact";
+const setChat = (a, text) => { a.href = chat(text); if (wa) { a.target = "_blank"; a.rel = "noopener"; } };
+document.querySelectorAll("[data-wa]").forEach(a => setChat(a, a.dataset.wa));
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+const waBtn = (label, text) => { const a = el("a", label, "btn wa"); setChat(a, text); return a; };
+
+// ---- Links to a training or solution open it
+const openItem = id => { const d = id && $(id); if (d?.matches?.("details")) d.open = true; };
 document.addEventListener("click", e => {
   const a = e.target.closest('a[href^="#"]');
   if (!a) return;
-  openTrack(a.hash.slice(1));
+  openItem(a.hash.slice(1));
   if (a.dataset.topic) $("f-topic").value = a.dataset.topic;
 });
+openItem(location.hash.slice(1));
 document.querySelectorAll(".track").forEach(d => d.addEventListener("toggle", () => { if (d.open) document.querySelectorAll(".track[open]").forEach(o => { if (o !== d) o.open = false; }); }));
 
-// ---- Finder
-let who = "all";
-function filter(q, w) {
-  who = w;
-  const words = q.toLowerCase().split(/\s+/).filter(x => x.length > 1);
-  let n = 0;
-  for (const [id, kind] of [["learn", "learn"], ["solutions", "company"]]) {
-    let k = 0;
-    $(id).querySelectorAll(".item").forEach(i => {
-      const text = (i.textContent + " " + (i.dataset.k || "") + (kind === "learn" ? " training course learn placement job" : " company service")).toLowerCase();
-      const ok = (w === "all" || w === kind) && words.every(x => text.includes(x));
-      i.hidden = !ok; if (ok) k++;
-    });
-    $(id).hidden = !k; n += k;
-  }
-  $("none").hidden = n > 0;
-  $("count").textContent = words.length ? `${n} ${n === 1 ? "match" : "matches"}` : "";
-  document.querySelectorAll("[data-show]").forEach(b => b.setAttribute("aria-pressed", b.dataset.show === w));
-}
-$("q").addEventListener("input", e => filter(e.target.value, who));
-document.querySelectorAll("[data-show]").forEach(b => b.addEventListener("click", () => filter($("q").value, b.dataset.show)));
-openTrack(location.hash.slice(1));
+// ---- Search
+const index = [...document.querySelectorAll(".track, .sol")].map(d => ({ id: d.id, name: d.querySelector(".name, h4").textContent, about: d.querySelector(".what, .pain").textContent, kind: d.matches(".track") ? "Training" : "For companies", text: (d.textContent + " " + (d.dataset.k || "")).toLowerCase() }));
+index.push({ id: "placement", name: "Placement support", about: "Profile, interviews, applications and offers.", kind: "For learners", text: "placement support job jobs interview resume cv career salary offer hiring" }, { id: "project", name: "Project support", about: "Help with live work you already own.", kind: "For engineers", text: "project support job stuck error urgent freelance help troubleshooting" });
+$("q").addEventListener("input", e => {
+  const words = e.target.value.toLowerCase().split(/\s+/).filter(w => w.length > 1), hits = $("hits");
+  hits.replaceChildren();
+  if (!words.length) return;
+  const found = index.filter(x => words.every(w => x.text.includes(w))).sort((x, y) => words.some(w => y.name.toLowerCase().includes(w)) - words.some(w => x.name.toLowerCase().includes(w)));
+  for (const x of found.slice(0, 7)) { const a = el("a"); a.href = "#" + x.id; a.append(el("b", x.name), el("i", x.kind), el("span", x.about)); hits.append(a); }
+  if (!found.length) hits.append(el("p", "Nothing listed under that, but we may still help."), waBtn("Ask on WhatsApp", `Hi, do you help with ${e.target.value.trim()}?`));
+});
+
+// ---- Training chooser
+const NAMES = { devops: "DevOps", devsecops: "DevSecOps", sre: "SRE", platform: "Platform engineering", mlops: "MLOps", llmops: "LLMOps", aiops: "AIOps" };
+const WHY = {
+  devops: "It covers Linux, pipelines, containers and cloud, which every other track builds on.", devsecops: "It adds security to the pipelines you can already build.", sre: "It turns running systems into a skill: targets, telemetry and incidents.",
+  platform: "It moves you from running infrastructure to building a product for developers.", mlops: "It takes models from notebooks to dependable production.", llmops: "It covers what LLM applications need after the demo: evaluation, cost and safety.", aiops: "It applies AI to the alerts and logs you already handle."
+};
+const choose = () => {
+  const f = new FormData($("quiz")), from = f.get("from"), like = f.get("like");
+  const ai = { new: "aiops", it: "aiops", dev: "llmops", ops: "aiops", data: "llmops" }[from], goal = like === "ai" ? ai : like;
+  let steps = from === "data" ? ["mlops", goal === "devops" ? "llmops" : goal] : from === "ops" ? (goal === "devops" ? ["platform", "sre"] : goal === "aiops" ? ["aiops", "mlops"] : [goal, goal === "sre" ? "aiops" : "sre"]) : ["devops", goal === "devops" ? (from === "dev" ? "platform" : "sre") : goal];
+  const ol = el("ol");
+  steps.forEach((id, i) => {
+    const li = el("li"), img = new Image(), d = el("div"), a = el("a", "See details");
+    img.src = `assets/img/${id}.webp`; img.alt = ""; img.width = 800; img.height = 541; a.href = "#" + id;
+    d.append(el("b", i ? "Then" : "Start with"), el("h3", NAMES[id]), el("p", WHY[id]), a); li.append(img, d); ol.append(li);
+  });
+  const who = $("quiz").querySelector("[name=from]:checked + span").textContent;
+  $("path").replaceChildren(ol, waBtn("Talk this through on WhatsApp", `Hi, I used the chooser on your site. I'm currently: ${who}. It suggested ${NAMES[steps[0]]}, then ${NAMES[steps[1]]}. Please guide me on how to start.`));
+};
+$("quiz").addEventListener("change", choose); $("quiz").addEventListener("submit", e => e.preventDefault()); choose();
+
+// ---- Company check
+const audit = () => {
+  const on = [...$("checks").querySelectorAll(":checked")], box = $("result");
+  if (!on.length) { box.replaceChildren(el("h3", "Nothing ticked yet"), el("p", "If none of these fit, tell us the problem in your own words."), waBtn("Describe your problem", "Hi, our company needs help with: ")); return; }
+  const ul = el("ul");
+  on.forEach(i => { const li = el("li"), a = el("a", i.value), d = [...document.querySelectorAll(".sol")].find(d => d.querySelector("h4").textContent === i.value); a.href = "#" + d.id; li.append(a); ul.append(li); });
+  box.replaceChildren(el("h3", on.length === 1 ? "Start here" : `${on.length} areas to look at`), ul, waBtn("Send this list on WhatsApp", "Hi, this is what our team is dealing with:\n" + on.map(i => "- " + i.nextElementSibling.textContent).join("\n") + "\nCan we talk about where to start?"));
+};
+$("checks").addEventListener("change", audit); audit();
+
+// ---- Phone quick links appear once the ride is over and hide at the form
+const dock = new IntersectionObserver(es => { es.forEach(e => { dock[e.target.id] = e.isIntersecting; }); $("dock").classList.toggle("on", !dock.ride && !dock.contact); });
+dock.observe(ride); dock.observe($("contact"));
 
 // ---- Terminal. Output is built from [text, class, href] parts
 const TR = [["devops", "DevOps"], ["devsecops", "DevSecOps"], ["sre", "SRE"], ["platform", "Platform engineering"], ["mlops", "MLOps"], ["llmops", "LLMOps"], ["aiops", "AIOps"]];
-const SV = [...document.querySelectorAll(".sols h4")].map(h => h.textContent);
+const SV = [...document.querySelectorAll(".sol h4")].map(h => h.textContent);
 const log = $("log"), past = []; let back = 0;
 const print = (...parts) => { for (const p of parts) { const [t, c, h] = Array.isArray(p) ? p : [p]; const n = document.createElement(h ? "a" : c === "g" ? "b" : "span"); if (h) n.href = h; else if (c) n.className = c; n.textContent = t; log.append(n); } log.append("\n"); };
 const CMD = [
   [/^(help|man|\?|cnit( --?help)?)$/, () => { print("Things you can run here:"); [["kubectl get pods -n trainings", "list the trainings"], ["kubectl describe pod sre", "open one syllabus"], ["terraform plan", "see what we do for companies"], ["cnit enquire", "talk to us"], ["git push", "ride the pipeline again"], ["clear", "start over"]].forEach(([a, b]) => print([a, "g"], "  " + b)); print("There are a few you already know by heart, too."); }],
   [/^(kubectl|k) get (po|pods?|all)\b/, () => { print("NAME         READY  STATUS"); TR.forEach(([id]) => print([id.padEnd(13), "", "#" + id], "1/1    ", ["Running", "g"])); }],
-  [/^(kubectl|k) (describe|logs)( (po|pod))?[ /]+(\w+)/, m => { const t = TR.find(t => m[5] === t[0]); if (!t) return print([`Error from server (NotFound): pods "${m[5]}" not found`, "r"]); document.querySelectorAll(`#${t[0]} dt`).forEach(d => print("- " + d.textContent)); print(["Open the " + t[1] + " syllabus", "", "#" + t[0]]); }],
+  [/^(kubectl|k) (describe|logs)( (po|pod))?[ /]+(\w+)/, m => { const t = TR.find(t => m[5] === t[0]); if (!t) return print([`Error from server (NotFound): pods "${m[5]}" not found`, "r"]); document.querySelectorAll(`#${t[0]} dl:not(.fit) dt`).forEach(d => print("- " + d.textContent)); print(["Open the " + t[1] + " syllabus", "", "#" + t[0]]); }],
   [/^(kubectl|k) delete\b/, () => print(["pod deleted", "y"], "\n...and it's back. ReplicaSets don't give up easily.")],
   [/^(terraform|tofu) (plan|apply)/, m => { SV.forEach(s => print(["  + ", "g"], s)); print(`\nPlan: ${SV.length} to add, 0 to change, `, ["0 to destroy", "g"], "."); print(["Tell us which one you need", "", "#contact"]); }],
   [/^(terraform|tofu) destroy/, () => print(["Error: ", "r"], "not on a Friday. Not on any day, without a second reviewer.")],
@@ -123,7 +156,6 @@ $("shell").addEventListener("click", e => { if (!e.target.closest("a") && !getSe
 run("kubectl get pods -n trainings");
 
 // ---- Contact details come from config.js
-const c = window.CNIT || {};
 const row = (label, value, href) => {
   const d = document.createElement("div"), t = document.createElement("dt"), v = document.createElement("dd");
   t.textContent = label;
@@ -132,16 +164,18 @@ const row = (label, value, href) => {
   else v.textContent = value;
   d.append(t, v); $("details").append(d);
 };
-const wa = String(c.whatsapp || "").replace(/\D/g, "");
-row("WhatsApp", wa && "Chat with us", "https://wa.me/" + wa);
+row("WhatsApp", wa && "Chat with us", chat("Hi, I'm on your website and have a question."));
 if (c.location) row("Location", c.location);
+const FIRST = { "a learner": "Help me choose a training", "a working engineer": "Project support", "from a company": "Engineering services" };
+document.querySelectorAll("[name=who]").forEach(r => r.addEventListener("change", () => { $("f-topic").value = FIRST[r.value]; }));
+$("f-topic").value = FIRST["a learner"];
 $("enquiry").addEventListener("submit", e => {
   e.preventDefault();
   const f = new FormData(e.target), status = $("status");
   if (!wa) { status.textContent = "This form can't send yet because our WhatsApp number hasn't been added."; return; }
-  const text = `Hi, I'm ${f.get("name")}. I need help with: ${f.get("topic")}.\n\n${f.get("message")}`.trim();
+  const text = `Hi, I'm ${f.get("name")}, ${f.get("who")}. I'd like to talk about: ${f.get("topic")}.\n\n${f.get("message")}`.trim();
   const a = document.createElement("a");
-  a.href = `https://wa.me/${wa}?text=${encodeURIComponent(text)}`; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open WhatsApp";
+  a.href = chat(text); a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open WhatsApp";
   status.replaceChildren("Press send in WhatsApp to finish. Nothing opened? ", a);
   a.click();
 });

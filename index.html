@@ -8,6 +8,10 @@
 <meta property="og:title" content="Cloudnative IT Solutions">
 <meta property="og:description" content="Training, placement support and engineering solutions for everything in ops and cloud.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://vishwa5772.github.io/CNIT-site/">
+<meta property="og:image" content="https://vishwa5772.github.io/CNIT-site/assets/img/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffc7ab">
 <link rel="icon" href="assets/img/logo.webp" type="image/webp">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,7 +22,7 @@
 <header class="top" id="top">
   <a class="logo" href="#top" aria-label="Cloudnative IT Solutions, home">
     <img src="assets/img/logo.webp" width="148" height="122" alt=""><span>Cloudnative IT&nbsp;Solutions</span></a>
-  <nav aria-label="Main"><a href="#find">Trainings</a><a href="#solutions">Solutions</a><a href="#contact" class="pill">Talk to us</a></nav>
+  <nav aria-label="Main"><a href="#learn">Trainings</a><a href="#placement">Placement</a><a href="#companies">For companies</a><a href="#faq">Questions</a><a href="#contact" class="pill" data-wa="Hi, I'm on your website and have a question.">WhatsApp us</a></nav>
 </header>
 <main>
   <section class="ride" id="ride" aria-label="The journey of a commit">
@@ -26,8 +30,8 @@
       <canvas id="world" role="img" aria-label="Animated 3D scene that follows one commit from a laptop through git, a pipeline, a security scan, infrastructure, a Kubernetes cluster, a night-time incident and AI-assisted recovery."></canvas>
       <div class="hero" id="hero">
         <h1>If you work in ops, you know this road</h1>
-        <p>Training, placement support and engineering solutions for DevOps, DevSecOps, SRE, platform, cloud and AI operations.</p>
-        <p class="actions"><button class="btn red" type="button" id="push"><code>git push</code></button><a class="btn" href="#find">Find what you need</a></p>
+        <p>We train DevOps, SRE, platform and AI operations engineers, support them into jobs, and solve ops problems for companies.</p>
+        <p class="actions"><button class="btn red" type="button" id="push"><code>git push</code></button><a class="btn" href="#find">Skip to the site</a></p>
       </div>
       <article class="cap" id="step-0" data-i="0">
         <h2>It starts on your machine</h2><p>The duck has heard the bug twice. The YAML is finally indented. You type git push and let go.</p>
@@ -70,24 +74,43 @@
         <p class="go"><a href="#aiops">Learn AIOps, MLOps and LLMOps</a><a href="#contact" data-topic="AIOps">Bring AI into operations</a></p>
       </article>
       <ol class="pipe" id="pipe" aria-label="Jump to a step"><li><button type="button" data-i="0"><i></i><span>Push</span></button></li><li><button type="button" data-i="1"><i></i><span>Merge</span></button></li><li><button type="button" data-i="2"><i></i><span>Build</span></button></li><li><button type="button" data-i="3"><i></i><span>Scan</span></button></li><li><button type="button" data-i="4"><i></i><span>Provision</span></button></li><li><button type="button" data-i="5"><i></i><span>Run</span></button></li><li><button type="button" data-i="6"><i></i><span>Page</span></button></li><li><button type="button" data-i="7"><i></i><span>Learn</span></button></li></ol>
+      <a class="leave" id="leave" href="#find">Skip the ride</a>
       <p class="toast" id="toast" role="status"></p>
     </div>
   </section>
 
   <section class="band" id="find">
-    <div class="finder">
-      <h2>One place for everything in ops</h2>
-      <label for="q">What are you looking for?</label>
-      <input id="q" type="search" placeholder="Kubernetes, Jenkins, cloud bill" autocomplete="off">
-      <div class="chips" role="group" aria-label="Who is it for"><button type="button" data-show="all" aria-pressed="true">Everything</button><button type="button" data-show="learn" aria-pressed="false">I want to learn</button><button type="button" data-show="company" aria-pressed="false">My company needs help</button></div>
-      <p id="count" role="status"></p>
+    <h2>What brings you here?</h2>
+    <div class="routes">
+      <a href="#choose" class="r1"><h3>I want to get into DevOps</h3><p>Pick a training, build real projects and get placement support.</p><b>Find my training</b></a>
+      <a href="#project" class="r2"><h3>I have the job and need help with it</h3><p>Bring the pipeline, cluster or task you are stuck on.</p><b>Get project support</b></a>
+      <a href="#companies" class="r3"><h3>My company needs ops help</h3><p>From one broken pipeline to a whole platform.</p><b>Check what to fix first</b></a>
     </div>
-    <div id="learn" class="part">
-      <h3>Trainings</h3>
+    <div class="seek">
+      <label for="q">Or search everything we do</label>
+      <input id="q" type="search" placeholder="Kubernetes, Jenkins, cloud bill" autocomplete="off">
+      <div id="hits" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="band choose" id="choose">
+    <div><h2>Find your starting point</h2><p>Two questions. No sign-up.</p></div>
+    <form id="quiz">
+      <fieldset><legend>Where are you now?</legend><div class="picks">
+        <label><input type="radio" name="from" id="w-new" value="new" checked><span>Student or fresher</span></label><label><input type="radio" name="from" id="w-it" value="it"><span>Support, testing or admin</span></label><label><input type="radio" name="from" id="w-dev" value="dev"><span>Developer</span></label><label><input type="radio" name="from" id="w-ops" value="ops"><span>Already in DevOps or cloud</span></label><label><input type="radio" name="from" id="w-data" value="data"><span>Data or ML</span></label></div></fieldset>
+      <fieldset><legend>What sounds most like you?</legend><div class="picks">
+        <label><input type="radio" name="like" id="l-auto" value="devops" checked><span>Automating everything</span></label><label><input type="radio" name="like" id="l-sec" value="devsecops"><span>Keeping things secure</span></label><label><input type="radio" name="like" id="l-sre" value="sre"><span>Keeping systems up</span></label><label><input type="radio" name="like" id="l-plat" value="platform"><span>Building tools for developers</span></label><label><input type="radio" name="like" id="l-ai" value="ai"><span>Working with AI</span></label></div></fieldset>
+    </form>
+    <div id="path" aria-live="polite"></div>
+  </section>
+
+  <section class="band" id="learn">
+    <div class="head"><h2>Trainings</h2><p>Each one is built around a project you can show in an interview.</p></div>
       <div class="grid">
           <details class="track item" id="devops">
-            <summary><img src="assets/img/devops.webp" width="800" height="541" alt="" loading="lazy"><span class="name">DevOps</span><span class="what">Take code from a commit to a running service, and automate every step between.</span><span class="more">Syllabus</span></summary>
+            <summary><img src="assets/img/devops.webp" width="800" height="541" alt="" loading="lazy"><span class="name">DevOps</span><span class="what">Take code from a commit to a running service, and automate every step between.</span><span class="more">Details</span></summary>
             <div class="syllabus">
+              <dl class="fit"><div><dt>Good for</dt><dd>Freshers, support and test engineers, developers moving into ops</dd></div><div><dt>Know first</dt><dd>Basic computer and command-line comfort. We start from Linux.</dd></div><div><dt>Leads to roles like</dt><dd>DevOps engineer, build and release engineer, cloud engineer</dd></div></dl>
               <dl>
                 <div><dt>Foundations</dt><dd>Linux, networking, shell scripting, Git workflows</dd></div>
                 <div><dt>Cloud</dt><dd>Compute, storage, networking and IAM on a major cloud</dd></div>
@@ -99,13 +122,14 @@
               <div class="side">
                 <h4>What you build</h4><p>Ship a multi-service app to Kubernetes through a pipeline you built, on infrastructure you wrote as code.</p>
                 <h4>Tools you use</h4><p>Linux, Git, Docker, Kubernetes, Terraform, Ansible, GitHub Actions, Jenkins</p>
-                <a class="ask" href="#contact" data-topic="DevOps training">Ask about DevOps training</a>
+                <a class="btn wa" href="#contact" data-wa="Hi, I'm interested in the DevOps training. Please share the next batch, timings and fees.">Ask for dates and fees</a>
               </div>
             </div>
         </details>
           <details class="track item" id="devsecops">
-            <summary><img src="assets/img/devsecops.webp" width="800" height="541" alt="" loading="lazy"><span class="name">DevSecOps</span><span class="what">Put security checks inside the pipeline, so problems surface before release.</span><span class="more">Syllabus</span></summary>
+            <summary><img src="assets/img/devsecops.webp" width="800" height="541" alt="" loading="lazy"><span class="name">DevSecOps</span><span class="what">Put security checks inside the pipeline, so problems surface before release.</span><span class="more">Details</span></summary>
             <div class="syllabus">
+              <dl class="fit"><div><dt>Good for</dt><dd>DevOps and security engineers who want to own pipeline security</dd></div><div><dt>Know first</dt><dd>Git, a CI/CD tool and container basics</dd></div><div><dt>Leads to roles like</dt><dd>DevSecOps engineer, cloud security engineer</dd></div></dl>
               <dl>
                 <div><dt>Secure design</dt><dd>Threat modelling, OWASP Top 10, secure coding habits</dd></div>
                 <div><dt>Code and dependency scanning</dt><dd>SAST, SCA and secret detection on every pull request</dd></div>
@@ -117,13 +141,14 @@
               <div class="side">
                 <h4>What you build</h4><p>Take an insecure pipeline, add security gates to it, and bring its findings down to a level you can defend.</p>
                 <h4>Tools you use</h4><p>Trivy, Semgrep, SonarQube, OWASP ZAP, Vault, OPA, Cosign, Falco</p>
-                <a class="ask" href="#contact" data-topic="DevSecOps training">Ask about DevSecOps training</a>
+                <a class="btn wa" href="#contact" data-wa="Hi, I'm interested in the DevSecOps training. Please share the next batch, timings and fees.">Ask for dates and fees</a>
               </div>
             </div>
         </details>
           <details class="track item" id="sre">
-            <summary><img src="assets/img/sre.webp" width="800" height="541" alt="" loading="lazy"><span class="name">SRE</span><span class="what">Keep services reliable with measurable targets, good telemetry and calm incident response.</span><span class="more">Syllabus</span></summary>
+            <summary><img src="assets/img/sre.webp" width="800" height="541" alt="" loading="lazy"><span class="name">SRE</span><span class="what">Keep services reliable with measurable targets, good telemetry and calm incident response.</span><span class="more">Details</span></summary>
             <div class="syllabus">
+              <dl class="fit"><div><dt>Good for</dt><dd>Ops, support and DevOps engineers who keep live systems running</dd></div><div><dt>Know first</dt><dd>Linux, Kubernetes basics and some scripting</dd></div><div><dt>Leads to roles like</dt><dd>Site reliability engineer, production engineer</dd></div></dl>
               <dl>
                 <div><dt>Reliability targets</dt><dd>SLIs, SLOs and error budgets</dd></div>
                 <div><dt>Observability</dt><dd>Metrics, logs and traces with OpenTelemetry</dd></div>
@@ -135,13 +160,14 @@
               <div class="side">
                 <h4>What you build</h4><p>Set SLOs for a live service, break it on purpose, then run the incident and write the review.</p>
                 <h4>Tools you use</h4><p>Prometheus, Grafana, OpenTelemetry, Loki, Alertmanager, k6, Chaos Mesh</p>
-                <a class="ask" href="#contact" data-topic="SRE training">Ask about SRE training</a>
+                <a class="btn wa" href="#contact" data-wa="Hi, I'm interested in the SRE training. Please share the next batch, timings and fees.">Ask for dates and fees</a>
               </div>
             </div>
         </details>
           <details class="track item" id="platform">
-            <summary><img src="assets/img/platform.webp" width="800" height="541" alt="" loading="lazy"><span class="name">Platform engineering</span><span class="what">Build the internal platform other developers ship on, and run it as a product.</span><span class="more">Syllabus</span></summary>
+            <summary><img src="assets/img/platform.webp" width="800" height="541" alt="" loading="lazy"><span class="name">Platform engineering</span><span class="what">Build the internal platform other developers ship on, and run it as a product.</span><span class="more">Details</span></summary>
             <div class="syllabus">
+              <dl class="fit"><div><dt>Good for</dt><dd>DevOps engineers who want to build for other developers</dd></div><div><dt>Know first</dt><dd>Kubernetes, Terraform and CI/CD experience</dd></div><div><dt>Leads to roles like</dt><dd>Platform engineer, cloud platform engineer</dd></div></dl>
               <dl>
                 <div><dt>Platform as a product</dt><dd>Developer needs, golden paths, measuring adoption</dd></div>
                 <div><dt>Advanced Kubernetes</dt><dd>Multi-tenancy, operators, networking, Gateway API</dd></div>
@@ -153,13 +179,14 @@
               <div class="side">
                 <h4>What you build</h4><p>Launch a small developer platform where a new service goes from template to running in one request.</p>
                 <h4>Tools you use</h4><p>Backstage, Argo CD, Crossplane, Terraform, Kubernetes, Helm, Kyverno</p>
-                <a class="ask" href="#contact" data-topic="Platform engineering training">Ask about Platform engineering training</a>
+                <a class="btn wa" href="#contact" data-wa="Hi, I'm interested in the Platform engineering training. Please share the next batch, timings and fees.">Ask for dates and fees</a>
               </div>
             </div>
         </details>
           <details class="track item" id="mlops">
-            <summary><img src="assets/img/mlops.webp" width="800" height="541" alt="" loading="lazy"><span class="name">MLOps</span><span class="what">Move machine learning models out of notebooks and into dependable production.</span><span class="more">Syllabus</span></summary>
+            <summary><img src="assets/img/mlops.webp" width="800" height="541" alt="" loading="lazy"><span class="name">MLOps</span><span class="what">Move machine learning models out of notebooks and into dependable production.</span><span class="more">Details</span></summary>
             <div class="syllabus">
+              <dl class="fit"><div><dt>Good for</dt><dd>Data and DevOps engineers who put models into production</dd></div><div><dt>Know first</dt><dd>Python basics and containers</dd></div><div><dt>Leads to roles like</dt><dd>MLOps engineer, ML platform engineer</dd></div></dl>
               <dl>
                 <div><dt>ML for engineers</dt><dd>How models are trained, evaluated and served</dd></div>
                 <div><dt>Data and experiments</dt><dd>Versioned data, tracked and repeatable runs</dd></div>
@@ -171,13 +198,14 @@
               <div class="side">
                 <h4>What you build</h4><p>Build a pipeline that trains, validates, deploys and retrains a model when its data drifts.</p>
                 <h4>Tools you use</h4><p>MLflow, DVC, Kubeflow, Airflow, KServe, Feast, Evidently</p>
-                <a class="ask" href="#contact" data-topic="MLOps training">Ask about MLOps training</a>
+                <a class="btn wa" href="#contact" data-wa="Hi, I'm interested in the MLOps training. Please share the next batch, timings and fees.">Ask for dates and fees</a>
               </div>
             </div>
         </details>
           <details class="track item" id="llmops">
-            <summary><img src="assets/img/llmops.webp" width="800" height="541" alt="" loading="lazy"><span class="name">LLMOps</span><span class="what">Run applications built on large language models with control over quality, cost and safety.</span><span class="more">Syllabus</span></summary>
+            <summary><img src="assets/img/llmops.webp" width="800" height="541" alt="" loading="lazy"><span class="name">LLMOps</span><span class="what">Run applications built on large language models with control over quality, cost and safety.</span><span class="more">Details</span></summary>
             <div class="syllabus">
+              <dl class="fit"><div><dt>Good for</dt><dd>Developers and ML engineers building on language models</dd></div><div><dt>Know first</dt><dd>Python, APIs and container basics</dd></div><div><dt>Leads to roles like</dt><dd>LLMOps engineer, AI platform engineer</dd></div></dl>
               <dl>
                 <div><dt>LLM foundations</dt><dd>Tokens, context, prompting, choosing a model</dd></div>
                 <div><dt>Retrieval</dt><dd>Embeddings, vector search and RAG pipelines</dd></div>
@@ -189,13 +217,14 @@
               <div class="side">
                 <h4>What you build</h4><p>Put a document assistant into production with an evaluation suite, tracing and a cost budget.</p>
                 <h4>Tools you use</h4><p>LangGraph, vLLM, Langfuse, Ragas, pgvector, LiteLLM, Hugging Face</p>
-                <a class="ask" href="#contact" data-topic="LLMOps training">Ask about LLMOps training</a>
+                <a class="btn wa" href="#contact" data-wa="Hi, I'm interested in the LLMOps training. Please share the next batch, timings and fees.">Ask for dates and fees</a>
               </div>
             </div>
         </details>
           <details class="track item" id="aiops">
-            <summary><img src="assets/img/aiops.webp" width="800" height="541" alt="" loading="lazy"><span class="name">AIOps</span><span class="what">Use AI on operations data to cut alert noise and find causes faster.</span><span class="more">Syllabus</span></summary>
+            <summary><img src="assets/img/aiops.webp" width="800" height="541" alt="" loading="lazy"><span class="name">AIOps</span><span class="what">Use AI on operations data to cut alert noise and find causes faster.</span><span class="more">Details</span></summary>
             <div class="syllabus">
+              <dl class="fit"><div><dt>Good for</dt><dd>Ops and SRE engineers buried in alerts</dd></div><div><dt>Know first</dt><dd>Monitoring basics and some Python</dd></div><div><dt>Leads to roles like</dt><dd>AIOps engineer, observability engineer</dd></div></dl>
               <dl>
                 <div><dt>Operations data</dt><dd>Collecting and cleaning metrics, logs, traces and events</dd></div>
                 <div><dt>Anomaly detection</dt><dd>Baselines, seasonality and forecasting</dd></div>
@@ -207,31 +236,51 @@
               <div class="side">
                 <h4>What you build</h4><p>Build an assistant that groups live alerts, suggests a likely cause and proposes a runbook step.</p>
                 <h4>Tools you use</h4><p>OpenTelemetry, Prometheus, Elastic, Python, Kafka, Grafana, LLM APIs</p>
-                <a class="ask" href="#contact" data-topic="AIOps training">Ask about AIOps training</a>
+                <a class="btn wa" href="#contact" data-wa="Hi, I'm interested in the AIOps training. Please share the next batch, timings and fees.">Ask for dates and fees</a>
               </div>
             </div>
         </details>
-          <a class="item unsure" href="#contact" data-topic="Help me choose a training"><b>Not sure which one?</b><span>Tell us what you do today and we'll suggest where to start.</span></a>
+          <a class="item unsure" href="#choose"><b>Not sure which one?</b><span>Answer two questions and get a starting point.</span></a>
       </div>
+  </section>
+
+  <section class="place band" id="placement">
+    <div>
+      <h2>From the last lab to the first day at work</h2>
+      <p>Placement support runs alongside your training and continues until you have decided on an offer.</p>
+      <a class="btn dark" href="#contact" data-wa="Hi, I'd like to know how your placement support works.">Ask about placement</a>
     </div>
-    <div id="solutions" class="part">
-      <h3>Engineering solutions for companies</h3>
-      <ul class="sols">
-          <li class="item" data-k="aws azure gcp google cloud migration architecture landing zone vpc iam"><h4>Cloud migration and architecture</h4><p class="pain">Moving to the cloud, or already there and paying for the shortcuts.</p><p>Landing zones, network and identity design, workload migration, multi-account setup</p><a href="#contact" data-topic="Cloud migration and architecture">Get this solved</a></li>
-          <li class="item" data-k="jenkins github actions gitlab pipeline build deploy release testing sdlc argo"><h4>CI/CD and release engineering</h4><p class="pain">Releases are slow, manual or scary.</p><p>Pipelines, build speed, test automation, canary and blue-green releases, rollback</p><a href="#contact" data-topic="CI/CD and release engineering">Get this solved</a></li>
-          <li class="item" data-k="k8s eks aks gke openshift helm docker containers crashloopbackoff pods"><h4>Kubernetes</h4><p class="pain">Clusters nobody wants to upgrade.</p><p>Cluster design, upgrades, networking, autoscaling, workload troubleshooting</p><a href="#contact" data-topic="Kubernetes">Get this solved</a></li>
-          <li class="item" data-k="terraform opentofu ansible iac drift automation"><h4>Infrastructure as code</h4><p class="pain">Servers built by hand and a console full of mysteries.</p><p>Terraform and Ansible, reusable modules, drift control, importing what already exists</p><a href="#contact" data-topic="Infrastructure as code">Get this solved</a></li>
-          <li class="item" data-k="backstage argo cd crossplane gitops developer portal idp"><h4>Platform engineering</h4><p class="pain">Every team waits on the ops team.</p><p>Internal developer platforms, golden paths, self-service environments, GitOps</p><a href="#contact" data-topic="Platform engineering">Get this solved</a></li>
-          <li class="item" data-k="security sast dast sca vault trivy vulnerability cve iso soc compliance audit"><h4>DevSecOps and compliance</h4><p class="pain">Security arrives last and blocks the release.</p><p>Scanning in the pipeline, secrets, policy as code, supply chain security, audit evidence</p><a href="#contact" data-topic="DevSecOps and compliance">Get this solved</a></li>
-          <li class="item" data-k="prometheus grafana opentelemetry monitoring logs alerts incident reliability slo uptime"><h4>SRE and observability</h4><p class="pain">Customers report outages before your dashboards do.</p><p>Metrics, logs and traces, SLOs, alert clean-up, incident process, on-call setup</p><a href="#contact" data-topic="SRE and observability">Get this solved</a></li>
-          <li class="item" data-k="finops cost bill budget savings optimisation optimization"><h4>Cloud cost control</h4><p class="pain">The bill grows faster than the traffic.</p><p>Usage review, right-sizing, scheduling, commitments, cost visibility by team</p><a href="#contact" data-topic="Cloud cost control">Get this solved</a></li>
-          <li class="item" data-k="machine learning mlflow kubeflow model gpu data science ai"><h4>MLOps</h4><p class="pain">Models work in notebooks and nowhere else.</p><p>Training pipelines, model registry, serving, drift monitoring, GPU scheduling</p><a href="#contact" data-topic="MLOps">Get this solved</a></li>
-          <li class="item" data-k="llm rag genai agents chatbot prompt openai claude langfuse vector ai"><h4>LLMOps</h4><p class="pain">A promising AI demo that isn't ready for users.</p><p>Retrieval, evaluation, gateways, tracing, guardrails, cost limits</p><a href="#contact" data-topic="LLMOps">Get this solved</a></li>
-          <li class="item" data-k="anomaly alerts noise automation ai root cause"><h4>AIOps</h4><p class="pain">Too many alerts, too few answers.</p><p>Anomaly detection, alert grouping, root cause assistance, approved auto-remediation</p><a href="#contact" data-topic="AIOps">Get this solved</a></li>
-          <li class="item" data-k="job support help freelance project stuck urgent consulting staff"><h4>Project support</h4><p class="pain">You own the delivery and need someone senior beside you.</p><p>Live troubleshooting, design and code review, extra engineering capacity, handover</p><a href="#contact" data-topic="Project support">Get this solved</a></li>
-      </ul>
-    </div>
-    <p id="none" hidden>Nothing here matches that word, but we may still help. <a href="#contact">Ask us directly</a>.</p>
+    <ol>
+      <li><h3>Profile</h3><p>Résumé, LinkedIn and GitHub shaped around the projects you built.</p></li>
+      <li><h3>Practice</h3><p>Mock technical and incident-scenario interviews, with feedback.</p></li>
+      <li><h3>Apply</h3><p>Help choosing roles and preparing for each one.</p></li>
+      <li><h3>Decide</h3><p>Guidance on offers and your first weeks in the job.</p></li>
+    </ol>
+  </section>
+
+  <section class="band project" id="project">
+    <div><h2>Stuck on something at work?</h2><p>Project support puts an experienced engineer beside you while you stay the owner of the work.</p></div>
+    <ul><li><h3>Unblock</h3><p>A failing pipeline, cluster or deployment, worked through together.</p></li><li><h3>Review</h3><p>A second pair of eyes on your design, code or migration plan.</p></li><li><h3>Extend</h3><p>Extra engineering capacity when the deadline is close.</p></li></ul>
+    <div class="ready"><h3>Send us this and we can start quickly</h3><p>What you're trying to do, the tools involved, the error you see, and when you need it. Leave out passwords, keys and customer data.</p><a class="btn wa" href="#contact" data-wa="Hi, I need project support.&#10;What I'm trying to do: &#10;Tools involved: &#10;Error or problem: &#10;Needed by: ">Start with a template</a></div>
+  </section>
+
+  <section class="band pale" id="companies">
+    <div class="head"><h2>For companies: what should you fix first?</h2><p>Tick what sounds like your team. Your shortlist updates as you go.</p></div>
+    <div class="audit"><div class="checks" id="checks"><label><input type="checkbox" id="c-0" value="CI/CD and release engineering"><span>Deployments need someone following a checklist</span></label><label><input type="checkbox" id="c-1" value="SRE and observability"><span>Customers notice outages before we do</span></label><label><input type="checkbox" id="c-2" value="Kubernetes"><span>Kubernetes upgrades keep getting postponed</span></label><label><input type="checkbox" id="c-3" value="Infrastructure as code"><span>Rebuilding an environment from scratch would take weeks</span></label><label><input type="checkbox" id="c-4" value="DevSecOps and compliance"><span>Security findings arrive just before release</span></label><label><input type="checkbox" id="c-5" value="Cloud cost control"><span>The cloud bill keeps surprising us</span></label><label><input type="checkbox" id="c-6" value="Platform engineering"><span>Developers wait days for an environment</span></label><label><input type="checkbox" id="c-7" value="AIOps"><span>On-call gets more alerts than anyone can read</span></label><label><input type="checkbox" id="c-8" value="LLMOps"><span>Our AI pilot never reached real users</span></label></div><div class="result" id="result" aria-live="polite"></div></div>
+    <div id="solutions"><h3>Everything we can take on</h3><div class="sols">
+        <details class="sol" id="s-cloud-migration-and-architecture" data-k="aws azure gcp google cloud migration architecture landing zone vpc iam"><summary><h4>Cloud migration and architecture</h4><span class="pain">Moving to the cloud, or already there and paying for the shortcuts.</span></summary><p>Landing zones, network and identity design, workload migration, multi-account setup.</p><a class="btn wa" href="#contact" data-wa="Hi, our company needs help with Cloud migration and architecture. ">Discuss this on WhatsApp</a></details>
+        <details class="sol" id="s-ci-cd-and-release-engineering" data-k="jenkins github actions gitlab pipeline build deploy release testing sdlc argo"><summary><h4>CI/CD and release engineering</h4><span class="pain">Releases are slow, manual or scary.</span></summary><p>Pipelines, build speed, test automation, canary and blue-green releases, rollback.</p><a class="btn wa" href="#contact" data-wa="Hi, our company needs help with CI/CD and release engineering. ">Discuss this on WhatsApp</a></details>
+        <details class="sol" id="s-kubernetes" data-k="k8s eks aks gke openshift helm docker containers crashloopbackoff pods"><summary><h4>Kubernetes</h4><span class="pain">Clusters nobody wants to upgrade.</span></summary><p>Cluster design, upgrades, networking, autoscaling, workload troubleshooting.</p><a class="btn wa" href="#contact" data-wa="Hi, our company needs help with Kubernetes. ">Discuss this on WhatsApp</a></details>
+        <details class="sol" id="s-infrastructure-as-code" data-k="terraform opentofu ansible iac drift automation"><summary><h4>Infrastructure as code</h4><span class="pain">Servers built by hand and a console full of mysteries.</span></summary><p>Terraform and Ansible, reusable modules, drift control, importing what already exists.</p><a class="btn wa" href="#contact" data-wa="Hi, our company needs help with Infrastructure as code. ">Discuss this on WhatsApp</a></details>
+        <details class="sol" id="s-platform-engineering" data-k="backstage argo cd crossplane gitops developer portal idp"><summary><h4>Platform engineering</h4><span class="pain">Every team waits on the ops team.</span></summary><p>Internal developer platforms, golden paths, self-service environments, GitOps.</p><a class="btn wa" href="#contact" data-wa="Hi, our company needs help with Platform engineering. ">Discuss this on WhatsApp</a></details>
+        <details class="sol" id="s-devsecops-and-compliance" data-k="security sast dast sca vault trivy vulnerability cve iso soc compliance audit"><summary><h4>DevSecOps and compliance</h4><span class="pain">Security arrives last and blocks the release.</span></summary><p>Scanning in the pipeline, secrets, policy as code, supply chain security, audit evidence.</p><a class="btn wa" href="#contact" data-wa="Hi, our company needs help with DevSecOps and compliance. ">Discuss this on WhatsApp</a></details>
+        <details class="sol" id="s-sre-and-observability" data-k="prometheus grafana opentelemetry monitoring logs alerts incident reliability slo uptime"><summary><h4>SRE and observability</h4><span class="pain">Customers report outages before your dashboards do.</span></summary><p>Metrics, logs and traces, SLOs, alert clean-up, incident process, on-call setup.</p><a class="btn wa" href="#contact" data-wa="Hi, our company needs help with SRE and observability. ">Discuss this on WhatsApp</a></details>
+        <details class="sol" id="s-cloud-cost-control" data-k="finops cost bill budget savings optimisation optimization"><summary><h4>Cloud cost control</h4><span class="pain">The bill grows faster than the traffic.</span></summary><p>Usage review, right-sizing, scheduling, commitments, cost visibility by team.</p><a class="btn wa" href="#contact" data-wa="Hi, our company needs help with Cloud cost control. ">Discuss this on WhatsApp</a></details>
+        <details class="sol" id="s-mlops" data-k="machine learning mlflow kubeflow model gpu data science ai"><summary><h4>MLOps</h4><span class="pain">Models work in notebooks and nowhere else.</span></summary><p>Training pipelines, model registry, serving, drift monitoring, GPU scheduling.</p><a class="btn wa" href="#contact" data-wa="Hi, our company needs help with MLOps. ">Discuss this on WhatsApp</a></details>
+        <details class="sol" id="s-llmops" data-k="llm rag genai agents chatbot prompt openai claude langfuse vector ai"><summary><h4>LLMOps</h4><span class="pain">A promising AI demo that isn't ready for users.</span></summary><p>Retrieval, evaluation, gateways, tracing, guardrails, cost limits.</p><a class="btn wa" href="#contact" data-wa="Hi, our company needs help with LLMOps. ">Discuss this on WhatsApp</a></details>
+        <details class="sol" id="s-aiops" data-k="anomaly alerts noise automation ai root cause"><summary><h4>AIOps</h4><span class="pain">Too many alerts, too few answers.</span></summary><p>Anomaly detection, alert grouping, root cause assistance, approved auto-remediation.</p><a class="btn wa" href="#contact" data-wa="Hi, our company needs help with AIOps. ">Discuss this on WhatsApp</a></details>
+        <details class="sol" id="s-project-support" data-k="job support help freelance project stuck urgent consulting staff"><summary><h4>Project support</h4><span class="pain">You own the delivery and need someone senior beside you.</span></summary><p>Live troubleshooting, design and code review, extra engineering capacity, handover.</p><a class="btn wa" href="#contact" data-wa="Hi, our company needs help with Project support. ">Discuss this on WhatsApp</a></details>
+    </div></div>
   </section>
 
   <section class="term" id="terminal">
@@ -246,34 +295,31 @@
     </div>
   </section>
 
-  <section class="place band" id="placement">
-    <div>
-      <h2>From the last lab to the first day at work</h2>
-      <p>Placement support runs alongside your training and continues until you have decided on an offer.</p>
-      <a class="btn dark" href="#contact" data-topic="Placement support">Ask about placement</a>
-    </div>
-    <ol>
-      <li><h3>Profile</h3><p>Résumé, LinkedIn and GitHub shaped around the projects you built.</p></li>
-      <li><h3>Practice</h3><p>Mock technical and incident-scenario interviews, with feedback.</p></li>
-      <li><h3>Apply</h3><p>Help choosing roles and preparing for each one.</p></li>
-      <li><h3>Decide</h3><p>Guidance on offers and your first weeks in the job.</p></li>
-    </ol>
-  </section>
+  <section class="band faq" id="faq"><h2>Questions people ask first</h2><div><details><summary><h3>Do I need to know programming?</h3></summary><p>Not to start with DevOps. You should be comfortable on a computer and willing to use the command line. Scripting helps and grows with practice. MLOps, LLMOps and AIOps expect some Python.</p></details>
+<details><summary><h3>I'm in support, testing or a non-DevOps role. Can I switch?</h3></summary><p>Yes, these are common starting points. Support engineers already know production, and testers already know release cycles. Start with DevOps and build projects you can show in interviews.</p></details>
+<details><summary><h3>DevOps, SRE or platform engineering: what's the difference?</h3></summary><p>DevOps is about getting changes from code to production quickly and safely. SRE is about keeping the running service reliable. Platform engineering builds the internal tools that let other teams do both on their own.</p></details>
+<details><summary><h3>What are the fees, batch dates and class timings?</h3></summary><p>They change by training and batch, so ask for the current ones on WhatsApp and say which training you want.</p></details>
+<details><summary><h3>What does placement support include?</h3></summary><p>Help with your profile, mock interviews, choosing roles, and guidance on offers.</p></details>
+<details><summary><h3>I already have a job and I'm stuck on a live project. Can you help?</h3></summary><p>Yes. That is project support: working through the problem with you, reviewing your design or code, or adding capacity for a while. Leave passwords, keys and customer data out of your message.</p></details>
+<details><summary><h3>Our company needs something that isn't listed.</h3></summary><p>Ask anyway. If it touches cloud, delivery, security, reliability or AI operations, describe the problem and we'll tell you whether we can take it on.</p></details>
+</div></section>
 
   <section class="last" id="contact">
     <img src="assets/img/ship.webp" width="1600" height="900" alt="Cargo ship above the clouds carrying containers named after the seven trainings" loading="lazy">
     <div class="contact">
-      <div><h2>Tell us what you need</h2><p>Learning it, fixing it or building it, say where you are starting from. Your message opens in WhatsApp, ready to send.</p><dl id="details"></dl></div>
+      <div><h2>Tell us what you need</h2><p>Fill in two things and WhatsApp opens with your message written. You check it and press send.</p><dl id="details"></dl></div>
       <form id="enquiry">
+        <fieldset><legend>I am</legend><div class="picks"><label><input type="radio" name="who" id="f-w1" value="a learner" checked><span>A learner</span></label><label><input type="radio" name="who" id="f-w2" value="a working engineer"><span>A working engineer</span></label><label><input type="radio" name="who" id="f-w3" value="from a company"><span>From a company</span></label></div></fieldset>
         <label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required>
         <label for="f-topic">I need help with</label><select id="f-topic" name="topic"><option>DevOps training</option><option>DevSecOps training</option><option>SRE training</option><option>Platform engineering training</option><option>MLOps training</option><option>LLMOps training</option><option>AIOps training</option><option>Help me choose a training</option><option>Placement support</option><option>Engineering services</option><option>Cloud migration and architecture</option><option>CI/CD and release engineering</option><option>Kubernetes</option><option>Infrastructure as code</option><option>Platform engineering</option><option>DevSecOps and compliance</option><option>SRE and observability</option><option>Cloud cost control</option><option>MLOps</option><option>LLMOps</option><option>AIOps</option><option>Project support</option></select>
-        <label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="4"></textarea>
-        <button class="btn red" type="submit">Send on WhatsApp</button><p id="status" role="status"></p>
+        <label for="f-msg">Anything to add? (optional)</label><textarea id="f-msg" name="message" rows="3"></textarea>
+        <button class="btn wa" type="submit">Send on WhatsApp</button><p id="status" role="status"></p>
       </form>
     </div>
   </section>
 </main>
 <footer><p><b>Cloudnative IT Solutions</b><br>Trainings, solutions and support</p><nav aria-label="Trainings"><a href="#devops">DevOps</a><a href="#devsecops">DevSecOps</a><a href="#sre">SRE</a><a href="#platform">Platform engineering</a><a href="#mlops">MLOps</a><a href="#llmops">LLMOps</a><a href="#aiops">AIOps</a></nav></footer>
+<nav class="dock" id="dock" aria-label="Quick links"><a href="#learn">Trainings</a><a href="#companies">Companies</a><a href="#contact" class="wa" data-wa="Hi, I'm on your website and have a question.">WhatsApp</a></nav>
 <script src="config.js"></script>
 <script type="module" src="assets/main.js"></script>
 </body>
