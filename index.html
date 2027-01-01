@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNIT Solutions</title>
+<meta name="description" content="CNIT Solutions trains engineers in DevOps, DevSecOps, SRE, platform engineering, MLOps, LLMOps and AIOps, supports their placement, and delivers cloud native engineering services.">
+<meta property="og:title" content="CNIT Solutions">
+<meta property="og:description" content="Cloud native training, placement support and engineering services across the software lifecycle.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1240e0">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top band">
+  <a class="logo" href="#top" aria-label="CNIT Solutions, home">
+    <svg viewBox="0 0 44 28" width="44" height="28" aria-hidden="true"><path d="M4 22h9L27 8h13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="15" r="6" fill="#1240e0" stroke="#ffd60a" stroke-width="4"/></svg>
+    CNIT Solutions
+  </a>
+  <nav aria-label="Main">
+    <a href="#trainings">Trainings</a>
+    <a href="#services">Services</a>
+    <a href="#support">Support</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero band" id="top">
+    <div class="intro">
+      <h1>Learn cloud native engineering, or have us do it with you</h1>
+      <div>
+        <p>CNIT Solutions trains DevOps, security, reliability, platform and AI operations engineers, supports them into jobs, and delivers the same work for companies.</p>
+        <p class="actions"><a class="btn" href="#trainings">See the trainings</a> <a class="btn line" href="#services">See the services</a></p>
+      </div>
+    </div>
+    <figure>
+      <div id="map" role="img" aria-label="Map of the software lifecycle from plan to monitor. Platform engineering runs from plan to operate. DevSecOps runs from plan to monitor. DevOps, MLOps and LLMOps run from code to monitor. SRE runs from release to monitor. AIOps runs from deploy to monitor."></div>
+      <div class="keys" id="keys" role="group" aria-label="Highlight a training on the map"></div>
+      <figcaption id="cap" aria-live="polite">Seven trainings, and the lifecycle stages each one covers. Pick one to follow its line.</figcaption>
+    </figure>
+  </section>
+
+  <section class="band" id="trainings">
+    <h2>Seven trainings, each ending in something you built</h2>
+      <section class="group" aria-labelledby="g-cloud">
+        <h3 id="g-cloud">Cloud, platform and security</h3>
+        <details class="track" id="devops" open>
+          <summary><span class="badge devops" aria-hidden="true"></span><span class="name">DevOps</span><span class="what">Take code from a commit to a running service, and automate every step between.</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="syllabus">
+            <dl>
+              <div><dt>Foundations</dt><dd>Linux, networking, shell scripting, Git workflows</dd></div>
+              <div><dt>Cloud</dt><dd>Compute, storage, networking and IAM on a major cloud</dd></div>
+              <div><dt>Containers</dt><dd>Images, registries, Kubernetes workloads, Helm</dd></div>
+              <div><dt>Pipelines</dt><dd>Build, test and release with Jenkins and GitHub Actions</dd></div>
+              <div><dt>Infrastructure as code</dt><dd>Terraform modules and state, Ansible configuration</dd></div>
+              <div><dt>Monitoring</dt><dd>Metrics, logs, dashboards and alerts</dd></div>
+            </dl>
+            <div class="side">
+              <h4>What you build</h4><p>Ship a multi-service app to Kubernetes through a pipeline you built, on infrastructure you wrote as code.</p>
+              <h4>Tools you use</h4><p>Linux, Git, Docker, Kubernetes, Terraform, Ansible, GitHub Actions, Jenkins</p>
+              <a class="ask" href="#contact" data-topic="DevOps training">Ask about DevOps training</a>
+            </div>
+          </div>
+        </details>
+        <details class="track" id="devsecops">
+          <summary><span class="badge devsecops" aria-hidden="true"></span><span class="name">DevSecOps</span><span class="what">Put security checks inside the pipeline, so problems surface before release.</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="syllabus">
+            <dl>
+              <div><dt>Secure design</dt><dd>Threat modelling, OWASP Top 10, secure coding habits</dd></div>
+              <div><dt>Code and dependency scanning</dt><dd>SAST, SCA and secret detection on every pull request</dd></div>
+              <div><dt>Container security</dt><dd>Image scanning, minimal images, signing and SBOMs</dd></div>
+              <div><dt>Policy as code</dt><dd>Guardrails for Terraform and Kubernetes with OPA</dd></div>
+              <div><dt>Secrets and identity</dt><dd>Vault, short-lived credentials, least privilege</dd></div>
+              <div><dt>Runtime and response</dt><dd>DAST, runtime detection, triage and fixing</dd></div>
+            </dl>
+            <div class="side">
+              <h4>What you build</h4><p>Take an insecure pipeline, add security gates to it, and bring its findings down to a level you can defend.</p>
+              <h4>Tools you use</h4><p>Trivy, Semgrep, SonarQube, OWASP ZAP, Vault, OPA, Cosign, Falco</p>
+              <a class="ask" href="#contact" data-topic="DevSecOps training">Ask about DevSecOps training</a>
+            </div>
+          </div>
+        </details>
+        <details class="track" id="sre">
+          <summary><span class="badge sre" aria-hidden="true"></span><span class="name">SRE</span><span class="what">Keep services reliable with measurable targets, good telemetry and calm incident response.</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="syllabus">
+            <dl>
+              <div><dt>Reliability targets</dt><dd>SLIs, SLOs and error budgets</dd></div>
+              <div><dt>Observability</dt><dd>Metrics, logs and traces with OpenTelemetry</dd></div>
+              <div><dt>Alerting</dt><dd>Burn-rate alerts that wake people only when needed</dd></div>
+              <div><dt>Incident response</dt><dd>On-call, runbooks, communication, blameless reviews</dd></div>
+              <div><dt>Capacity and performance</dt><dd>Load testing, autoscaling, cost awareness</dd></div>
+              <div><dt>Resilience</dt><dd>Failure injection, rollback, disaster recovery</dd></div>
+            </dl>
+            <div class="side">
+              <h4>What you build</h4><p>Set SLOs for a live service, break it on purpose, then run the incident and write the review.</p>
+              <h4>Tools you use</h4><p>Prometheus, Grafana, OpenTelemetry, Loki, Alertmanager, k6, Chaos Mesh</p>
+              <a class="ask" href="#contact" data-topic="SRE training">Ask about SRE training</a>
+            </div>
+          </div>
+        </details>
+        <details class="track" id="platform">
+          <summary><span class="badge platform" aria-hidden="true"></span><span class="name">Platform engineering</span><span class="what">Build the internal platform other developers ship on, and run it as a product.</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="syllabus">
+            <dl>
+              <div><dt>Platform as a product</dt><dd>Developer needs, golden paths, measuring adoption</dd></div>
+              <div><dt>Advanced Kubernetes</dt><dd>Multi-tenancy, operators, networking, Gateway API</dd></div>
+              <div><dt>GitOps</dt><dd>Argo CD, environment promotion, drift control</dd></div>
+              <div><dt>Self-service infrastructure</dt><dd>Crossplane and reusable Terraform modules</dd></div>
+              <div><dt>Developer portal</dt><dd>Backstage catalogue and software templates</dd></div>
+              <div><dt>Governance</dt><dd>Policy, quotas, cost visibility</dd></div>
+            </dl>
+            <div class="side">
+              <h4>What you build</h4><p>Launch a small developer platform where a new service goes from template to running in one request.</p>
+              <h4>Tools you use</h4><p>Backstage, Argo CD, Crossplane, Terraform, Kubernetes, Helm, Kyverno</p>
+              <a class="ask" href="#contact" data-topic="Platform engineering training">Ask about Platform engineering training</a>
+            </div>
+          </div>
+        </details>
+      </section>
+      <section class="group" aria-labelledby="g-ai">
+        <h3 id="g-ai">AI operations</h3>
+        <details class="track" id="mlops">
+          <summary><span class="badge mlops" aria-hidden="true"></span><span class="name">MLOps</span><span class="what">Move machine learning models out of notebooks and into dependable production.</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="syllabus">
+            <dl>
+              <div><dt>ML for engineers</dt><dd>How models are trained, evaluated and served</dd></div>
+              <div><dt>Data and experiments</dt><dd>Versioned data, tracked and repeatable runs</dd></div>
+              <div><dt>Training pipelines</dt><dd>Orchestrated, automated training on Kubernetes</dd></div>
+              <div><dt>Model registry and CI/CD</dt><dd>Validation, approval and promotion</dd></div>
+              <div><dt>Serving</dt><dd>Batch and real-time inference, canary releases</dd></div>
+              <div><dt>Monitoring</dt><dd>Data drift, model quality, retraining triggers</dd></div>
+            </dl>
+            <div class="side">
+              <h4>What you build</h4><p>Build a pipeline that trains, validates, deploys and retrains a model when its data drifts.</p>
+              <h4>Tools you use</h4><p>MLflow, DVC, Kubeflow, Airflow, KServe, Feast, Evidently</p>
+              <a class="ask" href="#contact" data-topic="MLOps training">Ask about MLOps training</a>
+            </div>
+          </div>
+        </details>
+        <details class="track" id="llmops">
+          <summary><span class="badge llmops" aria-hidden="true"></span><span class="name">LLMOps</span><span class="what">Run applications built on large language models with control over quality, cost and safety.</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="syllabus">
+            <dl>
+              <div><dt>LLM foundations</dt><dd>Tokens, context, prompting, choosing a model</dd></div>
+              <div><dt>Retrieval</dt><dd>Embeddings, vector search and RAG pipelines</dd></div>
+              <div><dt>Agents and tools</dt><dd>Tool calling, workflows, human approval</dd></div>
+              <div><dt>Evaluation</dt><dd>Test sets, automated scoring, regression checks</dd></div>
+              <div><dt>Serving and cost</dt><dd>Gateways, self-hosted models, caching</dd></div>
+              <div><dt>Safety and tracing</dt><dd>Guardrails, prompt injection defence, observability</dd></div>
+            </dl>
+            <div class="side">
+              <h4>What you build</h4><p>Put a document assistant into production with an evaluation suite, tracing and a cost budget.</p>
+              <h4>Tools you use</h4><p>LangGraph, vLLM, Langfuse, Ragas, pgvector, LiteLLM, Hugging Face</p>
+              <a class="ask" href="#contact" data-topic="LLMOps training">Ask about LLMOps training</a>
+            </div>
+          </div>
+        </details>
+        <details class="track" id="aiops">
+          <summary><span class="badge aiops" aria-hidden="true"></span><span class="name">AIOps</span><span class="what">Use AI on operations data to cut alert noise and find causes faster.</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="syllabus">
+            <dl>
+              <div><dt>Operations data</dt><dd>Collecting and cleaning metrics, logs, traces and events</dd></div>
+              <div><dt>Anomaly detection</dt><dd>Baselines, seasonality and forecasting</dd></div>
+              <div><dt>Alert correlation</dt><dd>Grouping and de-duplicating noisy alerts</dd></div>
+              <div><dt>Root cause analysis</dt><dd>Topology, change data and LLM-assisted investigation</dd></div>
+              <div><dt>Automated response</dt><dd>Runbook automation with approval steps</dd></div>
+              <div><dt>Operating it</dt><dd>Measuring accuracy, trust and time to resolve</dd></div>
+            </dl>
+            <div class="side">
+              <h4>What you build</h4><p>Build an assistant that groups live alerts, suggests a likely cause and proposes a runbook step.</p>
+              <h4>Tools you use</h4><p>OpenTelemetry, Prometheus, Elastic, Python, Kafka, Grafana, LLM APIs</p>
+              <a class="ask" href="#contact" data-topic="AIOps training">Ask about AIOps training</a>
+            </div>
+          </div>
+        </details>
+      </section>
+  </section>
+
+  <section class="band pale" id="services">
+    <div class="head">
+      <h2>Engineering services for the complete lifecycle</h2>
+      <p>Bring us one stage that hurts or the whole path to production.</p>
+    </div>
+    <ol class="stages">
+      <li><h3>Plan and design</h3><p>Cloud architecture, platform roadmaps, DevOps maturity reviews and migration planning.</p></li>
+      <li><h3>Code and build</h3><p>Repository strategy, CI pipelines, build speed, artifact management and developer environments.</p></li>
+      <li><h3>Test and secure</h3><p>Test automation, code and dependency scanning, container hardening, secrets and policy as code.</p></li>
+      <li><h3>Release and deploy</h3><p>Kubernetes, GitOps, infrastructure as code, and progressive delivery with safe rollback.</p></li>
+      <li><h3>Operate and monitor</h3><p>Observability, SLOs, incident response, cost control and day-to-day platform operations.</p></li>
+      <li><h3>Add AI</h3><p>Model and LLM pipelines, serving and evaluation, and AI-assisted operations.</p></li>
+    </ol>
+    <p class="wide"><a class="btn blue" href="#contact" data-topic="Engineering services">Talk about your project</a></p>
+  </section>
+
+  <section class="support" id="support">
+    <div class="half yellow">
+      <h2>Placement support</h2>
+      <p>For learners, from the last weeks of training to an accepted offer.</p>
+      <ol class="stops">
+        <li><b>Profile</b> Résumé, LinkedIn and GitHub shaped around the projects you built.</li>
+        <li><b>Practice</b> Mock technical and scenario interviews with feedback.</li>
+        <li><b>Apply</b> Help choosing roles and preparing for each one.</li>
+        <li><b>Decide</b> Guidance on offers and your first weeks in the job.</li>
+      </ol>
+      <a class="btn blue" href="#contact" data-topic="Placement support">Ask about placement</a>
+    </div>
+    <div class="half ink">
+      <h2>Project support</h2>
+      <p>For working engineers and teams who need experienced help on live work.</p>
+      <ul class="plain">
+        <li><b>Unblock</b> Work through a failing pipeline, cluster or deployment together.</li>
+        <li><b>Guide</b> Design and code reviews while you deliver the project.</li>
+        <li><b>Extend</b> Engineering capacity alongside your team.</li>
+        <li><b>Hand over</b> Documentation and training so your team can run it.</li>
+      </ul>
+      <a class="btn line" href="#contact" data-topic="Project support">Ask about project support</a>
+    </div>
+  </section>
+
+  <section class="band blue-field" id="contact">
+    <div class="contact">
+      <div>
+        <h2>Tell us what you need</h2>
+        <p>Say which training or service you are interested in and where you are starting from.</p>
+        <dl id="details"></dl>
+      </div>
+      <form id="enquiry">
+        <label for="f-name">Your name</label>
+        <input id="f-name" name="name" autocomplete="name" required>
+        <label for="f-reply">Email or phone</label>
+        <input id="f-reply" name="reply" required>
+        <label for="f-topic">I'm interested in</label>
+        <select id="f-topic" name="topic">
+          <option>DevOps training</option><option>DevSecOps training</option><option>SRE training</option><option>Platform engineering training</option><option>MLOps training</option><option>LLMOps training</option><option>AIOps training</option><option>Placement support</option><option>Project support</option><option>Engineering services</option>
+        </select>
+        <label for="f-msg">Message</label>
+        <textarea id="f-msg" name="message" rows="4"></textarea>
+        <button class="btn" type="submit">Write the email</button>
+        <p id="status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <p><b>CNIT Solutions</b><br>Cloud native IT training and services</p>
+  <nav aria-label="Trainings"><a href="#devops">DevOps</a><a href="#devsecops">DevSecOps</a><a href="#sre">SRE</a><a href="#platform">Platform engineering</a><a href="#mlops">MLOps</a><a href="#llmops">LLMOps</a><a href="#aiops">AIOps</a></nav>
+</footer>
+<script src="config.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>
