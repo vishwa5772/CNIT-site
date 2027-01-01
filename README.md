@@ -4,7 +4,7 @@ A static site with no build step. The 3D scene uses JavaScript modules, so serve
 
     python3 -m http.server 8000
 
-- `config.js`: contact details. Fill these in before going live; the enquiry form opens an email to this address.
+- `config.js`: the WhatsApp number and location. Set the number before going live; the enquiry form opens a WhatsApp chat with it.
 - `index.html`: all page text, trainings and solutions.
 - `assets/world.js`: the 3D journey (three.js). `assets/main.js`: scrolling, finder, terminal and form.
 - `assets/vendor/`: three.js 0.180.0 (MIT). `assets/fonts/`: Archivo (SIL Open Font License).

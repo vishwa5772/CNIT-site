@@ -132,16 +132,16 @@ const row = (label, value, href) => {
   else v.textContent = value;
   d.append(t, v); $("details").append(d);
 };
-const phones = [].concat(c.phone || []), any = c.email || phones.length;
-row("Email", c.email, "mailto:" + c.email);
-if (phones.length) phones.forEach((n, i) => row(i ? "Or call" : "Phone", n, "tel:" + n.replace(/[^+\d]/g, ""))); else row("Phone", "");
-if (c.whatsapp || !any) row("WhatsApp", c.whatsapp, "https://wa.me/" + String(c.whatsapp).replace(/\D/g, ""));
-if (c.location || !any) row("Location", c.location);
+const wa = String(c.whatsapp || "").replace(/\D/g, "");
+row("WhatsApp", wa && "+" + wa, "https://wa.me/" + wa);
+if (c.location) row("Location", c.location);
 $("enquiry").addEventListener("submit", e => {
   e.preventDefault();
   const f = new FormData(e.target), status = $("status");
-  if (!c.email) { status.textContent = "This form can't send yet because our email address hasn't been added."; return; }
-  const body = `Name: ${f.get("name")}\nReply to: ${f.get("reply")}\n\n${f.get("message")}`;
-  location.href = `mailto:${c.email}?subject=${encodeURIComponent(f.get("topic"))}&body=${encodeURIComponent(body)}`;
-  status.textContent = `Your email app should open with the message ready to send. If it doesn't, write to ${c.email}.`;
+  if (!wa) { status.textContent = "This form can't send yet because our WhatsApp number hasn't been added."; return; }
+  const text = `Hi, I'm ${f.get("name")}. I need help with: ${f.get("topic")}.\n\n${f.get("message")}`.trim();
+  const a = document.createElement("a");
+  a.href = `https://wa.me/${wa}?text=${encodeURIComponent(text)}`; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open WhatsApp";
+  status.replaceChildren("Press send in WhatsApp to finish. Nothing opened? ", a);
+  a.click();
 });
