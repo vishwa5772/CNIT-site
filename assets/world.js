@@ -337,7 +337,8 @@ export function start(canvas, hooks) {
   const sword = group(.22, -.02, .28, arm); cyl(.045, .045, .34, "#0a0f22", 0, 0, 0, sword, 12); cyl(.11, .11, .03, C.sun, 0, .19, 0, sword, 20); box(.075, 1.15, .025, steel, 0, .78, 0, sword, .01); sword.rotation.set(.35, 0, -.55);
   ninja.scale.setScalar(1.18);
   const side = [0, 0, 0, 0, 0, 2, -.2, 1.5];
-  const moveNinja = (t, tx, ty, boxed) => {
+  let way = 1;                        // 1 facing forward, -1 when the visitor scrolls back
+  const moveNinja = (t, dt, tx, ty, boxed) => {
     const i = Math.min(7, Math.floor(p)), sx = mix(side[i], side[Math.min(7, i + 1)], ease((p - i - .3) / .4));
     let y = ty + (boxed ? .57 : .48), z = 0, hop = 0;
     const d = (p - 2) * GAP, k = ease((d + 7) / 1.5) * (1 - ease((d - 5.4) / 1.5));         // leaps across the pipeline machines
@@ -348,14 +349,15 @@ export function start(canvas, hooks) {
     const start = ease(p / .22); let x = tx + sx; x = mix(-1.5, x, start); y = mix(5.07, y, start); z = mix(-5.3, z, start); hop += Math.sin(Math.PI * clamp(p / .22)) * 1.8;  // starts on top of the laptop
     ninja.position.set(x, y + hop, z);
     const cut = fixedAt === null ? 9 : t - fixedAt, air = clamp(hop);
-    nb.rotation.set(0, mix(.35, .75, start) * (p > 4.8 ? .5 : 1) + (cut < .7 ? ease(cut / .7) * 6.283 : 0), 0); nb.scale.y = 1 + Math.sin(t * 3.4) * .018;
+    if (Math.abs(target - p) > .004) way = mix(way, Math.sign(target - p), 1 - Math.exp(-dt * 9)); else if (p < .05 || p > 6.95) way = mix(way, 1, 1 - Math.exp(-dt * 6));
+    nb.rotation.set(0, way * mix(.35, .75, start) * (p > 4.8 ? .5 : 1) + (cut < .7 ? ease(cut / .7) * 6.283 : 0), 0); nb.scale.y = 1 + Math.sin(t * 3.4) * .018;
     arm.rotation.z = Math.sin(t * 1.7) * .08 + air * .7; head.rotation.z = Math.sin(t * 1.1) * .05;
     tails.forEach((g, j) => { g.rotation.x = .25 + Math.sin(t * 5 + j) * .2; });
   };
   const trail = inst(new T.SphereGeometry(.11, 10, 8), new T.MeshBasicMaterial({ color: "#fff" }), 14); trail.castShadow = false;
 
   // ---- camera, size and loop
-  let w = 1, h = 1, target = 0, p = 0, tall = false, seen = true, raf = 0, dpr = Math.min(devicePixelRatio, 2);
+  let w = 1, h = 1, target = 0, p = 0, tall = false, seen = true, raf = 0, last = 0, dpr = Math.min(devicePixelRatio, 2);
   const size = () => {
     w = canvas.clientWidth; h = canvas.clientHeight; if (!w || !h) return;
     tall = w / h < .9; gl.setPixelRatio(Math.min(dpr, tall ? 2 : 1.75)); gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
@@ -364,7 +366,8 @@ export function start(canvas, hooks) {
   const swing = [.1, -.22, .2, -.3, .2, 0, .08, -.1];
   const frame = ms => {
     raf = 0;
-    const t = still ? 2 : ms / 1000; p = still ? target : mix(p, target, .09); if (Math.abs(p - target) < .0004) p = target;
+    const t = still ? 2 : ms / 1000, dt = Math.min(.25, (ms - last) / 1000); last = ms; p = still ? target : mix(p, target, 1 - Math.exp(-dt * 7));  // same pace at any frame rate
+    if (Math.abs(p - target) < .0004) p = target;
     const i = Math.min(7, Math.floor(p)), f = p - i, j = Math.min(7, i + 1), e = ease((f - .24) / .52), L = k => mix(view[i][k], view[j][k], e);
     const near = Math.round(p), tx = p * GAP, q1 = p - 1;
     // commit
@@ -373,7 +376,7 @@ export function start(canvas, hooks) {
     const show = p < .1 ? ease(p / .1) : p > 4.55 ? 1 - ease((p - 4.55) / .25) : 1; token.visible = show > .01; token.scale.setScalar(Math.max(.001, show));
     cube.visible = hash.visible = !isBox; ship.visible = isBox; cube.rotation.set(0, 0, Math.sin(t * 2.2) * .04);
     for (let k = 0; k < 14; k++) { const x = tx - .9 - k * .42; place(trail, k, x, .95 + branchY(x - GAP), 0, token.visible && !isBox ? (1 - k / 14) * show : .001); } trail.instanceMatrix.needsUpdate = true;
-    moveNinja(t, tx, token.position.y, isBox);
+    moveNinja(t, dt, tx, token.position.y, isBox);
     S.forEach((u, k) => { if (Math.abs(p - k) < 1.1) u(p - k, t, p, token.position); });
     // colour and light
     scene.background.copy(SKY[i]).lerp(SKY[j], e).lerp(WHITE, i < 5 ? .5 * Math.sin(Math.PI * e) : 0); scene.fog.color.copy(scene.background);

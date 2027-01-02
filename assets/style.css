@@ -22,7 +22,7 @@ a{color:inherit;text-underline-offset:4px}code{font-family:var(--code)}img{max-w
 .top nav{display:flex;gap:4px 24px;align-items:center}.top nav a{min-height:44px;display:flex;align-items:center;text-decoration:none;font-weight:620}
 .top nav .pill{background:var(--ink);color:#fff;padding:0 18px;border-radius:12px}
 
-.ride{height:860svh}
+.ride{height:860svh;overflow-anchor:none}.ride.short{height:100svh}.short .leave{display:none!important}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#ffc7ab}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 .hero{position:absolute;left:max(5vw,18px,calc((100vw - 1280px)/2));top:50%;transform:translateY(-54%);width:min(40%,560px)}
