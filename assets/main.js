@@ -4,11 +4,34 @@ const LAST = 7, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let world = null, step = -1, resolved = false, auto = 0;
 
 // ---- The ride: page scroll drives the 3D scene
-const span = () => ride.offsetHeight - innerHeight;
-const place = () => Math.min(LAST + .3, Math.max(0, (scrollY - ride.offsetTop) / span() * (LAST + .3)));
+// Measured from the stage, not innerHeight, which changes as phone browsers show and hide their address bar
+const span = () => ride.offsetHeight - ride.firstElementChild.offsetHeight;
+const isShort = () => ride.classList.contains("short");
+const place = () => isShort() ? 0 : Math.min(LAST + .3, Math.max(0, (scrollY - ride.offsetTop) / span() * (LAST + .3)));
 const yOf = v => ride.offsetTop + v / (LAST + .3) * span();
 const sync = () => world?.go(Math.min(LAST, place()));
-addEventListener("scroll", sync, { passive: true });
+let lastY = scrollY, touching = false, idle = 0;
+addEventListener("scroll", () => {
+  sync();
+  const d = scrollY - lastY;
+  if (Math.abs(d) > 6) { lastY = scrollY; leave(d < 0); }
+  settle();
+}, { passive: true });
+// While going up inside the ride, the skip link becomes the quick way back to the start
+const leave = up => { const a = $("leave"); a.textContent = up ? "Back to start" : "Skip the ride"; a.hash = up ? "top" : "find"; };
+// Once the ride is behind the visitor it folds to one screen, so scrolling up leads straight to the start of the page.
+// It waits until scrolling has stopped, and moves the page by the same amount so nothing appears to shift.
+const settle = () => { clearTimeout(idle); idle = setTimeout(fold, 180); };
+const fold = () => {
+  if (touching || auto || isShort() || document.documentElement.classList.contains("no3d") || ride.getBoundingClientRect().bottom > 0) return;
+  const y = scrollY, h = ride.offsetHeight;
+  ride.classList.add("short");
+  scrollTo({ top: y - (h - ride.offsetHeight), behavior: "instant" });
+  lastY = scrollY; world?.jump(0);
+};
+const unfold = () => ride.classList.remove("short");
+addEventListener("touchstart", () => { touching = true; }, { passive: true });
+for (const e of ["touchend", "touchcancel"]) addEventListener(e, () => { touching = false; settle(); }, { passive: true });
 addEventListener("resize", sync);
 
 const show = p => {
@@ -30,8 +53,9 @@ const glide = (to, ms, then) => {
   auto = requestAnimationFrame(tick);
 };
 for (const e of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(e, stop, { passive: true });
-$("push").addEventListener("click", () => glide(yOf(1), 3800));
-dots.forEach((d, i) => d.firstChild.addEventListener("click", () => glide(yOf(i), 1400)));
+$("push").addEventListener("click", () => { unfold(); glide(yOf(1), 3800); });
+dots.forEach((d, i) => d.firstChild.addEventListener("click", () => { unfold(); glide(yOf(i), 1400); }));
+$("leave").addEventListener("click", e => { if (e.currentTarget.hash === "#top") { e.preventDefault(); glide(0, 900); } });
 $("rollback").addEventListener("click", () => world?.fix());
 $("chaos").addEventListener("click", () => { world?.killOne(); toast("Pod killed. Kubernetes is replacing it."); });
 
@@ -41,6 +65,7 @@ $("chaos").addEventListener("click", () => { world?.killOne(); toast("Pod killed
     const { start } = await import("./world.js");
     world = start($("world"), { progress: show, fixed, killed: () => toast("Pod killed. Kubernetes is replacing it.") });
     world.jump(Math.min(LAST, place()));
+    settle();
   } catch (e) { console.warn("3D scene unavailable:", e); document.documentElement.classList.add("no3d"); }
 })();
 
@@ -124,7 +149,7 @@ const CMD = [
   [/^(terraform|tofu) destroy/, () => print(["Error: ", "r"], "not on a Friday. Not on any day, without a second reviewer.")],
   [/^cnit (enquire|hire|contact)|^(contact|hire)$/, () => print(["Open the enquiry form", "", "#contact"])],
   [/^git push.*(-f|--force)/, () => print(["! [rejected] ", "r"], "main is protected. You'll thank us later.")],
-  [/^git push/, () => { print("Everything up-to-date. Running the pipeline..."); setTimeout(() => glide(ride.offsetTop, 900, () => glide(yOf(1), 3800)), 600); }],
+  [/^git push/, () => { print("Everything up-to-date. Running the pipeline..."); setTimeout(() => glide(ride.offsetTop, 900, () => { unfold(); glide(yOf(1), 3800); }), 600); }],
   [/^git blame/, () => print("a1b9f3c (you, 2 years ago)  # temporary fix, remove later")],
   [/^git (status|log)/, () => print("On branch main\nnothing to commit, working tree clean. Enjoy it.")],
   [/^sudo\b/, () => print("you is not in the sudoers file. This incident will be reported.")],
